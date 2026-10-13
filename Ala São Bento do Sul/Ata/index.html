@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ata de Reunião Sacramental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="left">
+    <button class="btn primary" id="btnPdf">⬇ Baixar PDF</button>
+    <button class="btn" id="btnPrint">🖨 Imprimir</button>
+    <button class="btn danger" id="btnClear">🗑 Limpar Ata</button>
+  </div>
+  <div class="status" id="saveStatus">Preenchimento salvo automaticamente neste navegador</div>
+</div>
+
+<div id="sheet-wrap">
+<div id="sheet">
+
+  <!-- Cabeçalho enxuto: sem logo, sem campos de Ala/Estaca -->
+  <div class="doc-header-simple">
+    <h1 class="doc-title">Ata de Reunião Sacramental — São Bento do Sul</h1>
+  </div>
+
+  <!-- ======================= PÁGINA 1 ======================= -->
+
+  <!-- 1 - ABERTURA -->
+  <div class="doc-section">
+    <div class="section-bar">1 – ABERTURA</div>
+    <div class="tbl">
+      <div class="row">
+        <div class="cell"><label>Data</label><input type="date" id="f_data"></div>
+        <div class="cell"><label>Frequência</label><input type="number" id="f_frequencia"></div>
+        <div class="cell"><label>Visitantes</label><input type="number" id="f_visitantes"></div>
+        <div class="cell"><label>Membros online</label><input type="number" id="f_onlineQtd"></div>
+        <div class="cell"><label>Élderes presentes</label><input type="number" id="f_elderes"></div>
+      </div>
+      <div class="row">
+        <div class="cell"><label>Presidindo</label><input type="text" id="f_presidindo"></div>
+        <div class="cell"><label>Dirigindo</label><input type="text" id="f_dirigindo"></div>
+      </div>
+      <div class="row">
+        <div class="cell"><label>Reconhecimento de Autoridades</label><textarea class="ruled" id="f_reconhAut" rows="2"></textarea></div>
+        <div class="cell"><label>Reconhecimento de Visitantes</label><textarea class="ruled" id="f_reconhVis" rows="2"></textarea></div>
+      </div>
+      <div class="row">
+        <div class="cell"><label>Anúncios</label><textarea class="ruled" id="f_anuncios" rows="3"></textarea></div>
+      </div>
+      <div class="row">
+        <div class="cell"><label>Regente</label><input type="text" id="f_regente"></div>
+        <div class="cell"><label>Organista</label><input type="text" id="f_organista"></div>
+      </div>
+      <div class="row">
+        <div class="cell" style="flex:0 0 30%;"><label>1º Hino Nº</label><input type="text" id="f_hino1"></div>
+        <div class="cell"><label>&nbsp;</label><input type="text" id="f_hino1_titulo" placeholder="Título do hino"></div>
+      </div>
+      <div class="row">
+        <div class="cell"><label>1ª Oração</label><input type="text" id="f_oracao1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 - SACRAMENTO -->
+  <div class="doc-section">
+    <div class="section-bar">3 – SACRAMENTO</div>
+    <div class="tbl">
+      <div class="row">
+        <div class="cell" style="flex:0 0 30%;"><label>Hino Nº</label><input type="text" id="f_hinoSacramento"></div>
+        <div class="cell"><label>&nbsp;</label><input type="text" id="f_hinoSacramento_titulo" placeholder="Título do hino"></div>
+      </div>
+      <div class="row">
+        <div class="cell">
+          <p class="inline-rubric">O Sacramento será abençoado e distribuído a todos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 - DISCURSOS 1a PARTE -->
+  <div class="doc-section" id="sectionDiscursos" style="margin-bottom:0;">
+    <div class="section-bar">4 – DISCURSOS – 1ª PARTE</div>
+    <div class="testimony-toggle">
+      <label class="toggle-row">
+        <input type="checkbox" class="sec-toggle" id="cbTestemunho" data-target="tgl-testemunho" data-hide="discursosNormais ultimoOradorNormais">
+        <span class="toggle-label">Reunião de Jejum e Testemunhos</span>
+      </label>
+      <div class="toggle-body" id="tgl-testemunho">
+        <label style="display:block;font-size:9px;font-weight:700;text-transform:uppercase;color:var(--navy-2);margin-bottom:6px;">Membros que prestaram testemunho na reunião</label>
+        <div class="numbered-grid" id="grid-testemunhos"></div>
+      </div>
+    </div>
+    <div id="discursosNormais">
+      <div class="tbl">
+        <div class="row">
+          <div class="cell shaded"><label class="upper">1º Orador</label><input type="text" id="f_orador1_nome" placeholder="Nome do discursante"></div>
+          <div class="cell shaded"><label class="upper">Chamado / Designação</label><input type="text" id="f_orador1_chamado" placeholder="Ex: Élder, Irmã, Bispo..."></div>
+        </div>
+        <div class="row">
+          <div class="cell"><label class="muted">Tema do discurso</label><input type="text" id="f_orador1_tema"></div>
+        </div>
+        <div class="row">
+          <div class="cell shaded"><label class="upper">2º Orador</label><input type="text" id="f_orador2_nome" placeholder="Nome do discursante"></div>
+          <div class="cell shaded"><label class="upper">Chamado / Designação</label><input type="text" id="f_orador2_chamado" placeholder="Ex: Élder, Irmã, Bispo..."></div>
+        </div>
+        <div class="row">
+          <div class="cell"><label class="muted">Tema do discurso</label><input type="text" id="f_orador2_tema"></div>
+        </div>
+        <div class="row">
+          <div class="cell" style="flex:0 0 40%;"><label>Hino Especial Nº</label><input type="text" id="f_hinoEspecial"></div>
+          <div class="cell"><label>&nbsp;</label><input type="text" id="f_hinoEspecial_titulo" placeholder="Título do hino"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 - ULTIMO ORADOR E ENCERRAMENTO -->
+  <div class="doc-section">
+    <div class="section-bar">5 – ÚLTIMO ORADOR E ENCERRAMENTO</div>
+    <div id="ultimoOradorNormais">
+      <div class="tbl">
+        <div class="row">
+          <div class="cell shaded"><label class="upper">Último Orador</label><input type="text" id="f_orador3_nome" placeholder="Nome do discursante"></div>
+          <div class="cell shaded"><label class="upper">Chamado / Designação</label><input type="text" id="f_orador3_chamado" placeholder="Ex: Élder, Irmã, Bispo..."></div>
+        </div>
+        <div class="row">
+          <div class="cell"><label class="muted">Tema do discurso</label><input type="text" id="f_orador3_tema"></div>
+        </div>
+      </div>
+    </div>
+    <div class="tbl" style="border-top:none;">
+      <div class="row">
+        <div class="cell" style="flex:0 0 40%;"><label>Último Hino Nº</label><input type="text" id="f_hinoUltimo"></div>
+        <div class="cell"><label>&nbsp;</label><input type="text" id="f_hinoUltimo_titulo" placeholder="Título do hino"></div>
+      </div>
+      <div class="row">
+        <div class="cell"><label>Última Oração</label><input type="text" id="f_oracaoUltima"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= PÁGINA 2 ======================= -->
+
+  <!-- 2 - CHAMADOS (página 2, antes da seção 6) -->
+  <div class="doc-section page2-start">
+    <div class="section-bar">2 – CHAMADOS, APOIOS, DESOBRIGAÇÕES, SACERDÓCIO, VOTOS DE PLENA ACEITAÇÃO</div>
+    <p class="rubric" style="margin:8px 0;">Neste domingo não há apoios, recepções ou bênçãos a realizar.</p>
+
+    <div class="subblock">
+      <label class="toggle-row"><input type="checkbox" class="sec-toggle" data-target="tgl-desob"><span class="toggle-label">Desobrigações</span></label>
+      <div class="toggle-body" id="tgl-desob">
+        <p class="rubric">Foram desobrigados do(s) seguinte(s) cargo(s):</p>
+        <div class="dyn-list" id="list-desob"></div>
+        <button class="add-link" data-list="list-desob" data-ph="Nome — cargo desobrigado">+ Adicionar nome</button>
+        <p class="rubric" style="margin-top:8px;">Proposto que damos um voto de agradecimento pelos serviços prestados. [Nome] está sendo desobrigado(a) como [cargo]. Os que desejarem manifestar agradecimento por seus serviços prestados podem fazê-lo levantando a mão.</p>
+      </div>
+    </div>
+
+    <div class="subblock">
+      <label class="toggle-row"><input type="checkbox" class="sec-toggle" data-target="tgl-chamados"><span class="toggle-label">Chamados e apoios</span></label>
+      <div class="toggle-body" id="tgl-chamados">
+        <p class="rubric">Está(ão) sendo chamado(s) para a(s) seguinte(s) designação(ões):</p>
+        <div class="dyn-list" id="list-chamados"></div>
+        <button class="add-link" data-list="list-chamados" data-ph="Nome — designação">+ Adicionar nome</button>
+        <p class="rubric" style="margin-top:8px;">[Nome] foi chamado(a) para servir como [cargo]. Os que forem a favor, manifestem-se levantando a mão. [Pequena pausa.] Os que se opuserem, se houver, manifestem-se. [Pequena pausa.]</p>
+      </div>
+    </div>
+
+    <div class="subblock">
+      <label class="toggle-row"><input type="checkbox" class="sec-toggle" data-target="tgl-familias"><span class="toggle-label">Novas famílias na Ala</span></label>
+      <div class="toggle-body" id="tgl-familias">
+        <p class="rubric">Propomos um voto de plena aceitação. Os que forem a favor, levantem a mão.</p>
+        <div class="dyn-list" id="list-familias"></div>
+        <button class="add-link" data-list="list-familias" data-ph="Nome da família">+ Adicionar família</button>
+      </div>
+    </div>
+
+    <div class="subblock">
+      <label class="toggle-row"><input type="checkbox" class="sec-toggle" data-target="tgl-confirm"><span class="toggle-label">Confirmações após o batismo</span></label>
+      <div class="toggle-body" id="tgl-confirm">
+        <div class="dyn-list" id="list-confirm"></div>
+        <button class="add-link" data-list="list-confirm" data-ph="Nome">+ Adicionar nome</button>
+      </div>
+    </div>
+
+    <div class="subblock">
+      <label class="toggle-row"><input type="checkbox" class="sec-toggle" data-target="tgl-crianca"><span class="toggle-label">Apresentação de criança e dar nome</span></label>
+      <div class="toggle-body" id="tgl-crianca">
+        <div class="dyn-list" id="list-crianca"></div>
+        <button class="add-link" data-list="list-crianca" data-ph="Nome da criança — pais">+ Adicionar criança</button>
+      </div>
+    </div>
+
+    <div class="subblock">
+      <label class="toggle-row"><input type="checkbox" class="sec-toggle" data-target="tgl-aaronico"><span class="toggle-label">Apoio ao Sacerdócio Aarônico</span></label>
+      <div class="toggle-body" id="tgl-aaronico">
+        <div class="dyn-list" id="list-aaronico"></div>
+        <button class="add-link" data-list="list-aaronico" data-ph="Nome — ofício">+ Adicionar nome</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 - OBSERVAÇÕES -->
+  <div class="doc-section">
+    <div class="section-bar">6 – OBSERVAÇÕES</div>
+    <div style="border:1px solid var(--line);border-top:none;padding:10px 12px;background:#fff;">
+      <div class="obs-grid">
+        <div class="obs-field"><label>Famílias ausentes</label><textarea id="f_ausentes" rows="2"></textarea></div>
+        <div class="obs-field"><label>Visitantes na Reunião</label><textarea id="f_visitantesTxt" rows="2"></textarea></div>
+        <div class="obs-field"><label>Levar o Sacramento nas Residências</label><textarea id="f_sacResidencia" rows="2"></textarea></div>
+        <div class="obs-field"><label>Apresentações Especiais</label><textarea id="f_apresEspeciais" rows="2"></textarea></div>
+      </div>
+      <div class="obs-field" style="margin-top:8px;"><label>Notas e Observações Gerais</label><textarea id="f_notasGerais" rows="2"></textarea></div>
+      <div class="obs-field" style="margin-top:8px;"><label>Próximos Eventos / Avisos</label><textarea id="f_proximosEventos" rows="2"></textarea></div>
+
+      <div style="margin-top:12px;">
+        <label style="display:block;font-size:9.5px;font-weight:700;text-transform:uppercase;color:var(--navy-2);margin-bottom:6px;">Membros online assistindo à reunião</label>
+        <div class="numbered-grid" id="grid-online"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AÇÕES DO BISPADO -->
+  <div class="doc-section">
+    <div class="section-bar">AÇÕES DO BISPADO</div>
+    <textarea id="f_acoesBispado" rows="3" placeholder="Encaminhamentos, decisões e providências do bispado..." style="border-top:none;border-radius:0 0 4px 4px;"></textarea>
+  </div>
+
+  <div class="field secretario"><label>Secretário(a) que redigiu a ata</label><input type="text" id="f_secretario"></div>
+
+  <div class="signatures">
+    <div class="sig-line">Assinatura do Bispo / Presidente</div>
+    <div class="sig-line">Assinatura do Secretário</div>
+  </div>
+
+  <footer class="doc-footer">Ata de Reunião Sacramental — A Igreja de Jesus Cristo dos Santos dos Últimos Dias</footer>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
